@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Empathie - Adolescent/Enfant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .profile-type {
+            background-color: #ffe5e5;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background-color: white;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.4;
+        }
+        
+        .empathy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .empathy-box {
+            border: 2px solid #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #fef5f5;
+        }
+        
+        .empathy-box h3 {
+            color: #e74c3c;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .empathy-box textarea {
+            width: 100%;
+            min-height: 100px;
+        }
+        
+        .instructions {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #e74c3c;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .no-print button {
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .no-print button:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CARTE D'EMPATHIE</h1>
+            <div class="profile-type">👶 PROFIL: ADOLESCENT / ENFANT</div>
+            <p style="margin-top: 10px; color: #7f8c8d;">Fiche de profil utilisateur - À remplir en groupe basé sur des recherches</p>
+        </div>
+        
+        <div class="no-print">
+            <button onclick="window.print()">Imprimer / Exporter en PDF</button>
+        </div>
+        
+        <!-- SECTION 1: FICHE D'IDENTITÉ -->
+        <div class="section">
+            <div class="section-title">1. FICHE D'IDENTITÉ - PORTRAIT</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Remplir cette fiche avec des données détaillées basées sur vos recherches sur les adolescents/enfants de cet âge. Considérer l'environnement scolaire, familial, numérique, etc.
+            </div>
+            
+            <!-- Identité personnelle -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Ex: Lucas">
+                </div>
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex: Dupont">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Âge</label>
+                    <input type="number" id="age" name="age" placeholder="Ex: 14" min="0" max="18">
+                </div>
+                <div class="form-group">
+                    <label for="classe">Classe / Niveau scolaire</label>
+                    <input type="text" id="classe" name="classe" placeholder="Ex: 3ème / Lycée 1ère">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ville">Ville de résidence</label>
+                    <input type="text" id="ville" name="ville" placeholder="Ex: Lyon">
+                </div>
+                <div class="form-group">
+                    <label for="type_zone">Type de zone</label>
+                    <select id="type_zone" name="type_zone">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="urbain">Urbain</option>
+                        <option value="semi-urbain">Semi-urbain</option>
+                        <option value="rural">Rural</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Environnement familial et social -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="situation_familiale">Situation familiale</label>
+                    <input type="text" id="situation_familiale" name="situation_familiale" placeholder="Ex: Parents mariés / Monoparental / Autres">
+                </div>
+                <div class="form-group">
+                    <label for="fratrie">Fratrie</label>
+                    <input type="text" id="fratrie" name="fratrie" placeholder="Ex: 1 frère, 1 soeur">
+                </div>
+            </div>
+            
+            <!-- Scolarité et activités -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="etablissement">Type d'établissement</label>
+                    <input type="text" id="etablissement" name="etablissement" placeholder="Ex: Collège public / Lycée privé">
+                </div>
+                <div class="form-group">
+                    <label for="transports">Transport pour l'école</label>
+                    <input type="text" id="transports" name="transports" placeholder="Ex: Bus / Pied / Voiture">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="activites">Activités extrascolaires / Loisirs</label>
+                    <input type="text" id="activites" name="activites" placeholder="Ex: Sport, musique, gaming, lecture, etc.">
+                </div>
+            </div>
+            
+            <!-- Numérique et technologie -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="equipement">Équipement technologique</label>
+                    <input type="text" id="equipement" name="equipement" placeholder="Ex: Smartphone, PC, Console, Tablette">
+                </div>
+                <div class="form-group">
+                    <label for="temps_ecran">Temps écran moyen par jour</label>
+                    <input type="text" id="temps_ecran" name="temps_ecran" placeholder="Ex: 4-6 heures">
+                </div>
+            </div>
+            
+            <!-- Comportement et préférences -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="regime">Régime alimentaire / Préférences</label>
+                    <input type="text" id="regime" name="regime" placeholder="Ex: Omnivore / Végétarien">
+                </div>
+                <div class="form-group">
+                    <label for="handicap">Situation de handicap ou limitation</label>
+                    <input type="text" id="handicap" name="handicap" placeholder="Ex: Aucun / Description">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="notes_identite">Notes supplémentaires</label>
+                    <textarea id="notes_identite" name="notes_identite" placeholder="Personnalité, talents, passions particulières, contexte culturel..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2: CARTE D'EMPATHIE -->
+        <div class="section">
+            <div class="section-title">2. CARTE D'EMPATHIE</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Explorez la perspective de cet adolescent/enfant. Qu'écoute-t-il? Qu'observe-t-il? Que dit-il et fait-il? Qu'éprouve-t-il? Quels sont ses défis et ses aspirations?
+            </div>
+            
+            <div class="empathy-grid">
+                <div class="empathy-box">
+                    <h3>👂 ENTEND</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Musique, podcasts, voix des pairs, famille, médias, tendances</p>
+                    <textarea name="entend" placeholder="Qu'écoute-t-il? Musique favorite? Ce que disent ses amis? Les influences médiatiques?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>👁️ VOIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">École, maison, réseaux sociaux, tendances visuelles</p>
+                    <textarea name="voit" placeholder="Qu'observe-t-il? Ses influenceurs? Environnement scolaire? Contenus en ligne?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>💬 DIT &amp; FAIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Comportements publics, langage, interactions avec pairs</p>
+                    <textarea name="dit_fait" placeholder="Comment communique-t-il? Ses comportements sociaux? Ce qu'il partage en ligne?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>🤔 PENSE &amp; RESSENT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Préoccupations, rêves, craintes, identité</p>
+                    <textarea name="pense_ressent" placeholder="Ses inquiétudes? Ses rêves? Ses insécurités? Ce qui le passionne?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😤 DOULEURS (Pains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Défis, pressions, peurs, exclusion, incompréhension</p>
+                    <textarea name="douleurs" placeholder="Stress scolaire? Pression des pairs? Cyberharcèlement? Besoin d'acceptation?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😊 GAINS (Gains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Aspirations, reconnaissance, amusement, liberté</p>
+                    <textarea name="gains" placeholder="Réussite scolaire? Acceptation par les pairs? Reconnaissance? Amuser-se?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Document généré depuis la Carte d'Empathie - Profil Adolescent/Enfant</p>
+        </div>
+    </div>
+</body>
+</html>

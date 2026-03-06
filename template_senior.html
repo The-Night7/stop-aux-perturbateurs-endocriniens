@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Empathie - Senior (80+)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+        
+        .profile-type {
+            background-color: #eafaf1;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            color: #145a32;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #27ae60;
+            background-color: white;
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.4;
+        }
+        
+        .empathy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .empathy-box {
+            border: 2px solid #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #f8fdf7;
+        }
+        
+        .empathy-box h3 {
+            color: #27ae60;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .empathy-box textarea {
+            width: 100%;
+            min-height: 100px;
+        }
+        
+        .instructions {
+            background-color: #d5f4e6;
+            padding: 15px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #145a32;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .no-print button {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .no-print button:hover {
+            background-color: #1e8449;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CARTE D'EMPATHIE</h1>
+            <div class="profile-type">🎂 PROFIL: SENIOR (80 ANS ET PLUS)</div>
+            <p style="margin-top: 10px; color: #7f8c8d;">Fiche de profil utilisateur - À remplir en groupe basé sur des recherches</p>
+        </div>
+        
+        <div class="no-print">
+            <button onclick="window.print()">Imprimer / Exporter en PDF</button>
+        </div>
+        
+        <!-- SECTION 1: FICHE D'IDENTITÉ -->
+        <div class="section">
+            <div class="section-title">1. FICHE D'IDENTITÉ - PORTRAIT</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Remplir cette fiche avec des données détaillées sur une personne senior (80+). Considérer sa santé, son indépendance, son environnement social, son rapport à la technologie et ses activités quotidiennes.
+            </div>
+            
+            <!-- Identité personnelle -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Ex: Pierre">
+                </div>
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex: Durand">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Âge</label>
+                    <input type="number" id="age" name="age" placeholder="Ex: 85" min="80" max="110">
+                </div>
+                <div class="form-group">
+                    <label for="sexe">Genre</label>
+                    <select id="sexe" name="sexe">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="feminin">Féminin</option>
+                        <option value="masculin">Masculin</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Conditions de vie -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="situation_habitat">Situation d'habitat</label>
+                    <input type="text" id="situation_habitat" name="situation_habitat" placeholder="Ex: Domicile personnel / EHPAD / Chez les enfants">
+                </div>
+                <div class="form-group">
+                    <label for="ville">Ville de résidence</label>
+                    <input type="text" id="ville" name="ville" placeholder="Ex: Lyon">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="type_zone">Type de zone</label>
+                    <select id="type_zone" name="type_zone">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="urbain">Urbain</option>
+                        <option value="semi-urbain">Semi-urbain</option>
+                        <option value="rural">Rural</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="environnement_proche">Proximité services/commerces</label>
+                    <input type="text" id="environnement_proche" name="environnement_proche" placeholder="Ex: Bonne / Éloignée">
+                </div>
+            </div>
+            
+            <!-- Situation familiale et sociale -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="situation_familiale">Situation familiale actuelle</label>
+                    <input type="text" id="situation_familiale" name="situation_familiale" placeholder="Ex: Veuf(ve) / Marié(e)">
+                </div>
+                <div class="form-group">
+                    <label for="enfants">Nombre d'enfants / Proximité familiale</label>
+                    <input type="text" id="enfants" name="enfants" placeholder="Ex: 3 enfants (1 proche)">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="reseau_social">Réseau social / Contacts réguliers</label>
+                    <input type="text" id="reseau_social" name="reseau_social" placeholder="Ex: Amis, club de loisirs, visite des enfants">
+                </div>
+            </div>
+            
+            <!-- Santé et indépendance -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sante_general">État de santé général</label>
+                    <input type="text" id="sante_general" name="sante_general" placeholder="Ex: Bon / Fragile / Limitations chroniques">
+                </div>
+                <div class="form-group">
+                    <label for="mobilite">Mobilité</label>
+                    <input type="text" id="mobilite" name="mobilite" placeholder="Ex: Autonome / Canne / Fauteuil">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="aides">Aides / Support nécessaire</label>
+                    <input type="text" id="aides" name="aides" placeholder="Ex: Aide à domicile / Visite médicale">
+                </div>
+                <div class="form-group">
+                    <label for="regime">Régime alimentaire / Restrictions</label>
+                    <input type="text" id="regime" name="regime" placeholder="Ex: Régime allégé / Diabète">
+                </div>
+            </div>
+            
+            <!-- Vie quotidienne et technologie -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="equipement_tech">Équipement technologique</label>
+                    <input type="text" id="equipement_tech" name="equipement_tech" placeholder="Ex: Téléphone simple / Tablette / Aucun">
+                </div>
+                <div class="form-group">
+                    <label for="confort_tech">Confort avec la technologie</label>
+                    <input type="text" id="confort_tech" name="confort_tech" placeholder="Ex: Peu à l'aise / Intermédiaire / Connecté">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="activites">Activités quotidiennes / Loisirs</label>
+                    <input type="text" id="activites" name="activites" placeholder="Ex: Lecture, tricot, jeu de cartes, télévision">
+                </div>
+                <div class="form-group">
+                    <label for="sorties">Sorties / Déplacements</label>
+                    <input type="text" id="sorties" name="sorties" placeholder="Ex: À pied / Transports / Voiture">
+                </div>
+            </div>
+            
+            <!-- Situation économique et antécédents -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="situation_economique">Situation économique</label>
+                    <input type="text" id="situation_economique" name="situation_economique" placeholder="Ex: Retraite SNCF / Modeste / Aisée">
+                </div>
+                <div class="form-group">
+                    <label for="ancienne_profession">Ancienne profession</label>
+                    <input type="text" id="ancienne_profession" name="ancienne_profession" placeholder="Ex: Professeur / Commerçant">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="notes_identite">Notes supplémentaires</label>
+                    <textarea id="notes_identite" name="notes_identite" placeholder="Intérêts particuliers, générations marquantes, valeurs importantes, anecdotes contextuelles..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2: CARTE D'EMPATHIE -->
+        <div class="section">
+            <div class="section-title">2. CARTE D'EMPATHIE</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Explorez la perspective d'une personne senior. Qu'écoute-t-il/elle? Qu'observe-t-il/elle? Que dit-il/elle et fait-il/elle? Qu'éprouve-t-il/elle? Quels sont ses défis et ses aspirations?
+            </div>
+            
+            <div class="empathy-grid">
+                <div class="empathy-box">
+                    <h3>👂 ENTEND</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Famille, médias, radio, discussions, bruits quotidiens</p>
+                    <textarea name="entend" placeholder="Conversations avec la famille? Radio/Télévision? Conseils médicaux? Sons de son environnement?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>👁️ VOIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Environnement, télévision, photos, faces familières</p>
+                    <textarea name="voit" placeholder="Son quartier/rue? Ce qu'il regarde à la TV? Photos de famille? État des services locaux?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>💬 DIT &amp; FAIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Conversations, hobbies, routines, sorties</p>
+                    <textarea name="dit_fait" placeholder="Comment se socialise-t-il/elle? Ses habitudes quotidiennes? Ce qu'il/elle partage avec les proches?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>🤔 PENSE &amp; RESSENT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Sagesse, craintes, nostalgie, espoir</p>
+                    <textarea name="pense_ressent" placeholder="Peur de la solitude? Fierté de son passé? Inquiétude santé? Espoir de temps qualité avec famille?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😤 DOULEURS (Pains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Santé, isolement, perte d'autonomie, technologie</p>
+                    <textarea name="douleurs" placeholder="Douleurs physiques? Isolement? Difficulté à utiliser les services modernes? Peur de déranger?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😊 GAINS (Gains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Autonomie, liens, sécurité, reconnaissance</p>
+                    <textarea name="gains" placeholder="Rester indépendant? Passer du temps avec famille? Se sentir utile? Avoir une aide discrète?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Document généré depuis la Carte d'Empathie - Profil Senior (80+)</p>
+        </div>
+    </div>
+</body>
+</html>

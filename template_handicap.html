@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Empathie - Personne en Situation de Handicap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1abc9c;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #1abc9c;
+            margin-bottom: 10px;
+        }
+        
+        .profile-type {
+            background-color: #e8f8f5;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            color: #0e6251;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background-color: #1abc9c;
+            color: white;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fafafa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1abc9c;
+            background-color: white;
+            box-shadow: 0 0 5px rgba(26, 188, 156, 0.3);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.4;
+        }
+        
+        .empathy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .empathy-box {
+            border: 2px solid #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #f7fffe;
+        }
+        
+        .empathy-box h3 {
+            color: #1abc9c;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .empathy-box textarea {
+            width: 100%;
+            min-height: 100px;
+        }
+        
+        .instructions {
+            background-color: #d1f2eb;
+            padding: 15px;
+            border-left: 4px solid #1abc9c;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #0b5345;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .no-print button {
+            padding: 10px 20px;
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .no-print button:hover {
+            background-color: #148f77;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CARTE D'EMPATHIE</h1>
+            <div class="profile-type">♿ PROFIL: PERSONNE EN SITUATION DE HANDICAP</div>
+            <p style="margin-top: 10px; color: #7f8c8d;">Fiche de profil utilisateur - À remplir en groupe basé sur des recherches</p>
+        </div>
+        
+        <div class="no-print">
+            <button onclick="window.print()">Imprimer / Exporter en PDF</button>
+        </div>
+        
+        <!-- SECTION 1: FICHE D'IDENTITÉ -->
+        <div class="section">
+            <div class="section-title">1. FICHE D'IDENTITÉ - PORTRAIT</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Remplir cette fiche avec des données détaillées sur une personne en situation de handicap. Considérer le type de handicap, les adaptations nécessaires, l'accès aux services et les enjeux d'inclusion.
+            </div>
+            
+            <!-- Identité personnelle -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Ex: Thomas">
+                </div>
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ex: Leroy">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Âge</label>
+                    <input type="number" id="age" name="age" placeholder="Ex: 35" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="sexe">Genre</label>
+                    <select id="sexe" name="sexe">
+                        <option value="">-- Sélectionner --</option>
+                        <option value="feminin">Féminin</option>
+                        <option value="masculin">Masculin</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Type et nature du handicap -->
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="type_handicap">Type de handicap</label>
+                    <input type="text" id="type_handicap" name="type_handicap" placeholder="Ex: Moteur / Sensoriel / Cognitif / Psychique / Polyhandicap">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="description_handicap">Description du handicap / Limitations</label>
+                    <textarea id="description_handicap" name="description_handicap" placeholder="Décrire précisément la nature du handicap, les limitations fonctionnelles et son impact au quotidien..."></textarea>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reconnaissance">Reconnaissance administrative</label>
+                    <input type="text" id="reconnaissance" name="reconnaissance" placeholder="Ex: RQTH / Pension / Carte mobilité inclusion">
+                </div>
+                <div class="form-group">
+                    <label for="taux_handicap">Taux de handicap</label>
+                    <input type="text" id="taux_handicap" name="taux_handicap" placeholder="Ex: 50% / 80% / Non évalué">
+                </div>
+            </div>
+            
+            <!-- Contexte de vie -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="lieu_residence">Lieu de résidence</label>
+                    <input type="text" id="lieu_residence" name="lieu_residence" placeholder="Ex: Urbain / Rural / Établissement spécialisé">
+                </div>
+                <div class="form-group">
+                    <label for="accessibilite_logement">Accessibilité du logement</label>
+                    <input type="text" id="accessibilite_logement" name="accessibilite_logement" placeholder="Ex: Adapté / Partiellement / À adapter">
+                </div>
+            </div>
+            
+            <!-- Situation familiale et sociale -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="situation_familiale">Situation familiale</label>
+                    <input type="text" id="situation_familiale" name="situation_familiale" placeholder="Ex: Célibataire / Marié / Avec parents">
+                </div>
+                <div class="form-group">
+                    <label for="aide_aidants">Aidants / Support familial</label>
+                    <input type="text" id="aide_aidants" name="aide_aidants" placeholder="Ex: Parents aidants / Conjoint / Professionnel">
+                </div>
+            </div>
+            
+            <!-- Situation professionnelle et études -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="statut_emploi">Statut emploi / Études</label>
+                    <input type="text" id="statut_emploi" name="statut_emploi" placeholder="Ex: Travail ordinaire / ESAT / Études adaptées / Sans emploi">
+                </div>
+                <div class="form-group">
+                    <label for="type_travail">Type d'emploi (si applicable)</label>
+                    <input type="text" id="type_travail" name="type_travail" placeholder="Ex: CDI aménagé / Temps partiel / Télétravail">
+                </div>
+            </div>
+            
+            <!-- Accessibilité et adaptations -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adaptations_necessaires">Adaptations principales</label>
+                    <input type="text" id="adaptations_necessaires" name="adaptations_necessaires" placeholder="Ex: Ramp rampe / Ascenseur / LSF / Texte simplifié">
+                </div>
+                <div class="form-group">
+                    <label for="technologies">Aides technologiques utilisées</label>
+                    <input type="text" id="technologies" name="technologies" placeholder="Ex: Fauteuil / Lecteur d'écran / Appareillage auditif">
+                </div>
+            </div>
+            
+            <!-- Santé et bien-être -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="suivi_medical">Suivi médical régulier</label>
+                    <input type="text" id="suivi_medical" name="suivi_medical" placeholder="Ex: Oui / Spécialistes / Réadaptation">
+                </div>
+                <div class="form-group">
+                    <label for="traitement">Traitements / Thérapies</label>
+                    <input type="text" id="traitement" name="traitement" placeholder="Ex: Médicaments / Kinésithérapie / Ergothérapie">
+                </div>
+            </div>
+            
+            <!-- Vie quotidienne et loisirs -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="mobilite_autonomie">Mobilité et autonomie</label>
+                    <input type="text" id="mobilite_autonomie" name="mobilite_autonomie" placeholder="Ex: Autonome / Partiellement / Aide nécessaire">
+                </div>
+                <div class="form-group">
+                    <label for="moyens_transport">Moyens de transport utilisés</label>
+                    <input type="text" id="moyens_transport" name="moyens_transport" placeholder="Ex: Transports adaptés / Voiture personnelle">
+                </div>
+            </div>
+            
+            <div class="form-row full">
+                <div class="form-group">
+                    <label for="notes_identite">Notes supplémentaires</label>
+                    <textarea id="notes_identite" name="notes_identite" placeholder="Passions, forces, défis particuliers, barrières rencontrées, projets futurs..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2: CARTE D'EMPATHIE -->
+        <div class="section">
+            <div class="section-title">2. CARTE D'EMPATHIE</div>
+            
+            <div class="instructions">
+                <strong>Instructions :</strong> Explorez la perspective d'une personne en situation de handicap. Qu'écoute-t-il/elle? Qu'observe-t-il/elle? Que dit-il/elle et fait-il/elle? Qu'éprouve-t-il/elle? Quels sont ses défis et ses aspirations?
+            </div>
+            
+            <div class="empathy-grid">
+                <div class="empathy-box">
+                    <h3>👂 ENTEND</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Professionnels de santé, famille, société, barrières</p>
+                    <textarea name="entend" placeholder="Conseil médical? Famille et proches? Stigmatisation? Messages d'inclusion? Offres de services? Barrières attitudinales?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>👁️ VOIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Barrières physiques, regard de la société, opportunités</p>
+                    <textarea name="voit" placeholder="Escaliers? Regards des gens? Sites non accessibles? Autres personnes en situation de handicap? Manque de service adapté?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>💬 DIT &amp; FAIT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Communication, adaptations, participation sociale</p>
+                    <textarea name="dit_fait" placeholder="Comment communique-t-il/elle? Participation sociale? Activités quotidiennes adaptées? Revendications?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>🤔 PENSE &amp; RESSENT</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Frustration, espoir, dignité, indépendance</p>
+                    <textarea name="pense_ressent" placeholder="Frustration des barrières? Aspiration à l'indépendance? Fierté? Peur du jugement? Espoir d'inclusion?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😤 DOULEURS (Pains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Barrières, discrimination, inaccessibilité, limitation</p>
+                    <textarea name="douleurs" placeholder="Inaccessibilité physique/numérique? Stigmatisation? Manque de services? Coûts? Perte d'autonomie? Isolation?"></textarea>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😊 GAINS (Gains)</h3>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-bottom: 10px;">Autonomie, accessibilité, inclusion, participation</p>
+                    <textarea name="gains" placeholder="Environnement accessible? Emploi adapté? Indépendance? Inclusion sociale? Égalité des droits? Reconnaissance?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Document généré depuis la Carte d'Empathie - Profil Personne en Situation de Handicap</p>
+        </div>
+    </div>
+</body>
+</html>

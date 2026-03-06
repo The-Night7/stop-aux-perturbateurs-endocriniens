@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte d'Empathie - Aminata Ndiaye</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .profile-type {
+            background-color: #fef5e7;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            color: #b8680b;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            background-color: #f39c12;
+            color: white;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .form-group .value {
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background-color: #fafafa;
+            min-height: 40px;
+        }
+        
+        .empathy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .empathy-box {
+            border: 2px solid #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #fffdf9;
+        }
+        
+        .empathy-box h3 {
+            color: #f39c12;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .empathy-box .value {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            background-color: #fafafa;
+        }
+        
+        .instructions {
+            background-color: #fdebd0;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #7d3c06;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        .no-print {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .no-print button {
+            padding: 10px 20px;
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .no-print button:hover {
+            background-color: #d68910;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CARTE D'EMPATHIE</h1>
+            <div class="profile-type">👨‍👩‍👧 PROFIL: FUTURE MAMAN PROFESSIONNELLE</div>
+            <p style="margin-top: 10px; color: #7f8c8d;">Fiche de profil utilisateur - Aminata Ndiaye</p>
+        </div>
+        
+        <div class="no-print">
+            <button onclick="window.print()">Imprimer / Exporter en PDF</button>
+        </div>
+        
+        <!-- SECTION 1: FICHE D'IDENTITÉ -->
+        <div class="section">
+            <div class="section-title">1. FICHE D'IDENTITÉ - PORTRAIT</div>
+            
+            <!-- Identité personnelle -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <div class="value">Aminata</div>
+                </div>
+                <div class="form-group">
+                    <label>Nom</label>
+                    <div class="value">Ndiaye</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Âge</label>
+                    <div class="value">29 ans</div>
+                </div>
+                <div class="form-group">
+                    <label>Ville</label>
+                    <div class="value">Pontoise</div>
+                </div>
+            </div>
+            
+            <!-- Situation familiale et enfants -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Situation familiale</label>
+                    <div class="value">En couple</div>
+                </div>
+                <div class="form-group">
+                    <label>Enfants</label>
+                    <div class="value">Attend son premier enfant (enceinte de 5 mois)</div>
+                </div>
+            </div>
+            
+            <!-- Situation professionnelle -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Profession</label>
+                    <div class="value">Assistante RH</div>
+                </div>
+                <div class="form-group">
+                    <label>Lieu de travail</label>
+                    <div class="value">Cergy Grand-Centre</div>
+                </div>
+            </div>
+            
+            <!-- Trajets et mobilité -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Permis</label>
+                    <div class="value">B</div>
+                </div>
+                <div class="form-group">
+                    <label>Transport</label>
+                    <div class="value">Voiture personnelle et bus</div>
+                </div>
+            </div>
+            
+            <!-- Style de vie et temps -->
+             <div class="form-row">
+                <div class="form-group">
+                    <label>Régime alimentaire</label>
+                    <div class="value">Mixte, mais fait très attention depuis sa grossesse</div>
+                </div>
+                <div class="form-group">
+                    <label>Handicap</label>
+                    <div class="value">Aucun</div>
+                </div>
+            </div>
+            
+             <div class="form-row full">
+                <div class="form-group">
+                    <label>Passe-temps</label>
+                    <div class="value">Yoga prénatal, préparation de la chambre du bébé (Budget : 150€/mois)</div>
+                </div>
+            </div>
+            
+             <div class="form-row full">
+                <div class="form-group">
+                    <label>Notes supplémentaires</label>
+                    <div class="value">
+                        Sensibilité écologique : S'y intéresse de plus en plus pour la santé de son futur bébé.<br>
+                        Temps écran : 5 heures/jour (travail sur ordinateur + recherches liées à la maternité).<br>
+                        Préoccupation : Lave beaucoup ses légumes pour éviter les pesticides.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION 2: CARTE D'EMPATHIE (à compléter) -->
+        <div class="section">
+            <div class="section-title">2. CARTE D'EMPATHIE (à compléter)</div>
+            
+            <div class="empathy-grid">
+                <div class="empathy-box">
+                    <h3>👂 ENTEND</h3>
+                    <div class="value"></div>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>👁️ VOIT</h3>
+                    <div class="value"></div>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>💬 DIT &amp; FAIT</h3>
+                    <div class="value"></div>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>🤔 PENSE &amp; RESSENT</h3>
+                    <div class="value"></div>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😤 DOULEURS (Pains)</h3>
+                    <div class="value"></div>
+                </div>
+                
+                <div class="empathy-box">
+                    <h3>😊 GAINS (Gains)</h3>
+                    <div class="value"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Document généré depuis la Carte d'Empathie - Profil Parent Professionnel</p>
+        </div>
+    </div>
+</body>
+</html>
